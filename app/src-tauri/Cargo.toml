@@ -1,0 +1,26 @@
+[package]
+name = "zeve-studio"
+version.workspace = true
+edition.workspace = true
+description = "zeve studio：轻量本地生图、生视频工作台"
+
+[lib]
+name = "zeve_studio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+studio-core = { path = "../../crates/studio-core" }
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+keyring = { version = "3", features = ["windows-native", "apple-native", "linux-native"] }
+
+[dev-dependencies]
+tempfile = "3"

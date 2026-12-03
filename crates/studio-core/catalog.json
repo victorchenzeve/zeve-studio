@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "note": "格式与御（YU）catalog.json 的 generators 段一致。用户可在 <配置目录>/models.json 用同样格式覆盖或追加。",
+  "generators": {
+    "ark": {
+      "type": "ark",
+      "label": "火山方舟",
+      "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+      "relay_path": "/ark/api/v3",
+      "models": [
+        { "id": "doubao-seedream-5-0-pro-260628", "kind": "image", "label": "Seedream 5.0 Pro", "sizes": ["1K", "2K", "4K"], "max_n": 4, "note": "图片旗舰，原生 2K。" },
+        { "id": "doubao-seedream-5-0-260128", "kind": "image", "label": "Seedream 5.0", "sizes": ["1K", "2K", "4K"], "max_n": 4, "note": "5.0 经济档。" },
+        { "id": "doubao-seedream-4-5-251128", "kind": "image", "label": "Seedream 4.5", "sizes": ["1K", "2K", "4K"], "max_n": 4 },
+        { "id": "doubao-seedance-2-5-260628", "kind": "video", "label": "Seedance 2.5", "note": "视频旗舰，单次最长 30 秒，480p/720p。" },
+        { "id": "doubao-seedance-2-0", "kind": "video", "label": "Seedance 2.0" }
+      ]
+    },
+    "dashscope": {
+      "type": "dashscope_image",
+      "label": "阿里百炼",
+      "base_url": "https://dashscope.aliyuncs.com/api/v1",
+      "relay_path": "/dashscope/api/v1",
+      "models": [
+        { "id": "qwen-image-3.0-pro", "kind": "image", "label": "Qwen-Image 3.0 Pro", "sizes": ["1328*1328", "1664*928", "928*1664"], "max_n": 4, "note": "文生图，支持 1 到 3 张参考图编辑。" }
+      ]
+    }
+  }
+}
