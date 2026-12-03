@@ -137,3 +137,59 @@ table.jobs { width: 100%; border-collapse: collapse; background: var(--panel); b
 .inline { display: flex; gap: 8px; align-items: center; }
 .inline input { flex: 1; }
 .foot { margin-top: 24px; }
+
+/* ---------- 画布 ---------- */
+.cv { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.cv-top { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.cv-top select, .cv-top input:not([type="color"]) { width: auto; }
+.cv-name { width: 200px !important; font-weight: 600; }
+.cv-color { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--muted); }
+.cv-color input { width: 30px; height: 28px; padding: 2px; }
+.cv-sep { width: 1px; height: 22px; background: var(--line); }
+.cv-grow { flex: 1; }
+.cv-body { display: flex; flex: 1; min-height: 0; }
+.cv-left { width: 300px; flex: none; display: flex; border-right: 1px solid var(--line); background: var(--panel); }
+.cv-tabs { width: 64px; flex: none; display: flex; flex-direction: column; gap: 2px; padding: 8px 6px; border-right: 1px solid var(--line); }
+.cv-tabs button { border: none; background: none; padding: 10px 2px; font-size: 12px; border-radius: 6px; }
+.cv-tabs button.on { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-weight: 600; }
+.cv-panel { flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.cv-panel h4, .cv-right h4 { margin: 10px 0 2px; font-size: 13px; }
+.cv-panel h4:first-child { margin-top: 0; }
+.wide { width: 100%; }
+.cv-radio { display: flex; flex-direction: column; gap: 4px; }
+.cv-radio label { margin: 0; color: var(--text); display: flex; align-items: center; gap: 6px; }
+.cv-radio input { width: auto; }
+.cv-assets { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cv-assets img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; cursor: copy; }
+.cv-textbtn { text-align: left; padding: 10px 12px; }
+.cv-textbtn.title { font-size: 22px; font-weight: 700; }
+.cv-textbtn.subtitle { font-size: 16px; font-weight: 600; }
+.cv-shapes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cv-shapes button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px; font-size: 12px; }
+.sq { width: 40px; height: 40px; background: var(--accent); display: block; }
+.sq.round { border-radius: 8px; }
+.sq.circle { border-radius: 50%; }
+.sq.line { height: 4px; margin: 18px 0; background: var(--text); }
+.cv-presets { display: flex; flex-direction: column; gap: 4px; }
+.cv-presets button, .cv-file { text-align: left; font-size: 12px; }
+.cv-file { display: flex; justify-content: space-between; gap: 8px; }
+.cv-stage { flex: 1; position: relative; overflow: hidden; background: color-mix(in srgb, var(--line) 45%, var(--bg)); }
+.cv-toast { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); max-width: 80%; margin: 0; cursor: pointer; box-shadow: 0 4px 16px #0002; word-break: break-all; }
+.cv-right { width: 240px; flex: none; overflow: auto; padding: 12px; border-left: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; gap: 8px; }
+.cv-inspector { display: flex; flex-direction: column; gap: 8px; }
+.cv-inspector h4 { margin-top: 0; }
+.cv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cv-grid2 button { font-size: 12px; padding: 5px 4px; }
+.cv-num { margin: 0; display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+.cv-num span { flex: none; }
+.cv-num input { padding: 4px 6px; }
+.cv-range { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.cv-range input { padding: 0; border: none; }
+.cv-toggles { display: flex; gap: 4px; }
+.cv-toggles button { flex: 1; padding: 4px 0; }
+.cv-toggles button.on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.cv-colorrow { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.cv-colorrow span { width: 100%; }
+.cv-colorrow input { width: 28px; height: 24px; padding: 1px; }
+.cv-colorrow .sw { width: 20px; height: 20px; padding: 0; border-radius: 50%; }
+button.danger { color: var(--err); }

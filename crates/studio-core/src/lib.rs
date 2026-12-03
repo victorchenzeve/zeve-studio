@@ -20,3 +20,8 @@ pub use generation::{Endpoint, RemoteArtifact};
 pub use jobs::{Endpoints, JobManager};
 pub use params::GenParams;
 pub use store::{Job, JobStatus, Store};
+
+/// 本地时间（给界面层用，免得它再单独依赖 chrono）。
+pub fn local_now() -> chrono::DateTime<chrono::Local> {
+    chrono::Local::now()
+}

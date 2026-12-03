@@ -1,3 +1,4 @@
+mod canvas;
 mod settings;
 
 use std::path::PathBuf;
@@ -190,6 +191,35 @@ fn open_save_dir(app: AppHandle, state: State<AppState>) -> Res<()> {
     app.opener().open_path(dir.to_string_lossy(), None::<&str>).map_err(err)
 }
 
+fn save_root(state: &AppState) -> PathBuf {
+    state.settings.read().unwrap().save_dir.clone()
+}
+
+#[tauri::command]
+fn canvas_read_image(path: PathBuf) -> Res<String> {
+    canvas::read_image_data_url(&path)
+}
+
+#[tauri::command]
+fn canvas_export_png(state: State<AppState>, name: String, data_url: String) -> Res<PathBuf> {
+    canvas::export_png(&save_root(&state), &name, &data_url)
+}
+
+#[tauri::command]
+fn canvas_save_design(state: State<AppState>, name: String, json: String) -> Res<PathBuf> {
+    canvas::save_design(&save_root(&state), &name, &json)
+}
+
+#[tauri::command]
+fn canvas_list_designs(state: State<AppState>) -> Vec<canvas::DesignEntry> {
+    canvas::list_designs(&save_root(&state))
+}
+
+#[tauri::command]
+fn canvas_load_design(state: State<AppState>, name: String) -> Res<String> {
+    canvas::load_design(&save_root(&state), &name)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -245,6 +275,11 @@ pub fn run() {
             open_path,
             reveal_path,
             open_save_dir,
+            canvas_read_image,
+            canvas_export_png,
+            canvas_save_design,
+            canvas_list_designs,
+            canvas_load_design,
         ])
         .build(tauri::generate_context!())
         .expect("启动失败")

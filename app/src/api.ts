@@ -65,7 +65,18 @@ export const api = {
   openPath: (path: string) => invoke<void>("open_path", { path }),
   revealPath: (path: string) => invoke<void>("reveal_path", { path }),
   openSaveDir: () => invoke<void>("open_save_dir"),
+  canvasReadImage: (path: string) => invoke<string>("canvas_read_image", { path }),
+  canvasExportPng: (name: string, dataUrl: string) => invoke<string>("canvas_export_png", { name, dataUrl }),
+  canvasSaveDesign: (name: string, json: string) => invoke<string>("canvas_save_design", { name, json }),
+  canvasListDesigns: () => invoke<DesignEntry[]>("canvas_list_designs"),
+  canvasLoadDesign: (name: string) => invoke<string>("canvas_load_design", { name }),
 };
+
+export interface DesignEntry {
+  name: string;
+  path: string;
+  modified_ms: number;
+}
 
 export function onJob(cb: (job: Job) => void): Promise<UnlistenFn> {
   return listen<Job>("job", (e) => cb(e.payload));

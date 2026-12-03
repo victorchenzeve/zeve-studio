@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, GenParams, Job, ModelView, onJob, SettingsView } from "./api";
+import CanvasPage from "./pages/Canvas";
 import Generate from "./pages/Generate";
 import Jobs from "./pages/Jobs";
 import Library from "./pages/Library";
 import Settings from "./pages/Settings";
 
-type Page = "generate" | "jobs" | "library" | "settings";
+type Page = "generate" | "canvas" | "jobs" | "library" | "settings";
 
 const NAV: { id: Page; label: string }[] = [
   { id: "generate", label: "生成" },
+  { id: "canvas", label: "画布" },
   { id: "jobs", label: "任务" },
   { id: "library", label: "作品库" },
   { id: "settings", label: "设置" },
@@ -84,6 +86,7 @@ export default function App() {
         {page === "generate" && (
           <Generate models={models} jobs={jobs} draft={draft} onDraftUsed={() => setDraft(null)} onReuse={reuse} />
         )}
+        {page === "canvas" && <CanvasPage models={models} jobs={jobs} />}
         {page === "jobs" && <Jobs jobs={jobs} onReuse={reuse} onChanged={reload} />}
         {page === "library" && <Library jobs={jobs} onReuse={reuse} />}
         {page === "settings" && settings && <Settings settings={settings} onSaved={reload} />}
